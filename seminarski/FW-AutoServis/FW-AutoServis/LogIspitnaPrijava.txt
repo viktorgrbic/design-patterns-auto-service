@@ -1,0 +1,4 @@
+Datum:Sat Nov 28 13:46:36 CET 2026 Naziv operacije:nadjiDomenskiObjekat
+Domenski objekat:0, '  -   -  ', 0, 1, '2026-11-28' Poruka:Sistem ne može da nađe nalog za servis.
+Datum:Sat Nov 28 13:46:44 CET 2026 Naziv operacije:nadjiDomenskiObjekat
+Domenski objekat:0, '  -   -  ', 0, 1, '2026-11-28' Poruka:Sistem ne može da nađe nalog za servis.

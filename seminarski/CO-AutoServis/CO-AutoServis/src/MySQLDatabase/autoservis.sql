@@ -121,10 +121,3 @@ DELIMITER ;
 /*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
-/*
-NAPOMENA za State projekat:
-U State projektu nalog ima i stanje (Otvoren / Zavrsen / Otkazan).
-Pre pokretanja State projekta izvrsiti:
-
-ALTER TABLE `dknalogzaservis` ADD COLUMN `Stanje` varchar(20) DEFAULT 'Otvoren';
-*/
