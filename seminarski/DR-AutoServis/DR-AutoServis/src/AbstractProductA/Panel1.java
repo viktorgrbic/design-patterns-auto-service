@@ -47,6 +47,8 @@ public class Panel1 extends Panel {
         DatumPrijema = new datechooser.beans.DateChooserCombo();
         ProcenjenoTrajanje = new javax.swing.JComboBox<>();
 
+        jPanel1.setOpaque(false);
+
         try {
             RegistarskiBroj.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("UU-###-UU")));
         } catch (java.text.ParseException ex) {

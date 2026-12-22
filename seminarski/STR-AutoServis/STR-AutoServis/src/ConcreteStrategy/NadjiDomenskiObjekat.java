@@ -26,9 +26,9 @@ import Strategy.SistemskaOperacija;
     kon.napuniDomenskiObjekatIzGrafickogObjekta();
      boolean signal;
     bbp.makeConnection();
-    DKNalogZaServis ip = (DKNalogZaServis)bbp.findRecord(kon.getDomenskiObjekat()); // Promenljivo!!!
-    if (ip != null) 
-        { kon.napuniGrafickiObjekatIzDomenskogObjekta(ip);
+    DKNalogZaServis ns = (DKNalogZaServis)bbp.findRecord(kon.getDomenskiObjekat()); // Promenljivo!!!
+    if (ns != null) 
+        { kon.napuniGrafickiObjekatIzDomenskogObjekta(ns);
           kon.setPoruka("Sistem je našao nalog za servis."); // Promenljivo!!!
           signal = true;
         }

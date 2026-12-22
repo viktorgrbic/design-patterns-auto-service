@@ -25,21 +25,21 @@ public class KontrolerStOg extends Kontroler{ // Proxy
     public boolean promeniDomenskiObjekat()
     
       {
-         if (nadjiPredmet()) 
+         if (nadjiMehanicara()) 
              return kon.promeniDomenskiObjekat();
          else
              return false;
       } 
     
-    public boolean nadjiPredmet(){
+    public boolean nadjiMehanicara(){
     boolean signal;
     konOsnovni.getBrokerBazePodataka().makeConnection();
-    DKMehanicar pr = new DKMehanicar();
+    DKMehanicar meh = new DKMehanicar();
     int SifraMehanicara = Integer.parseInt(konOsnovni.getEkranskaForma().getPanel().getSifraMehanicara());
-    pr.setSifraMehanicara(SifraMehanicara);
+    meh.setSifraMehanicara(SifraMehanicara);
     
-    pr = (DKMehanicar)konOsnovni.getBrokerBazePodataka().findRecord(pr); // Promenljivo!!!
-    if (pr != null) 
+    meh = (DKMehanicar)konOsnovni.getBrokerBazePodataka().findRecord(meh); // Promenljivo!!!
+    if (meh != null) 
         { poruka = "Sistem je našao mehaničara.";  // Promenljivo!!!
           signal = true;
         }

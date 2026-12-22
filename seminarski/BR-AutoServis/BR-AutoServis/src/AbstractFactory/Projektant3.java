@@ -9,7 +9,7 @@
 
 package AbstractFactory;
 
-import Abstraction.BrokerBazePodataka1;
+import RefinedAbstraction.BrokerBazePodataka11;
 import Abstraction.BrokerBazePodataka;
 import AbstractProductA.*;
 import AbstractProductC.*;
@@ -20,14 +20,14 @@ public class Projektant3 implements Projektant {
     @Override
     public EkranskaForma kreirajEkranskuFormu() {
         Panel pan = new Panel1(); // Promenljivo!!!
-        EkranskaForma2 ip = new EkranskaForma2(); // Promenljivo!!!
-        ip.setPanel(pan);
-        return ip;
+        EkranskaForma2 ef = new EkranskaForma2(); // Promenljivo!!!
+        ef.setPanel(pan);
+        return ef;
     }   
     
     @Override
     public BrokerBazePodataka kreirajBrokerBazePodataka () 
-      { BrokerBazePodataka dbbr = new BrokerBazePodataka1(); // Promenljivo!!!
+      { BrokerBazePodataka dbbr = new BrokerBazePodataka11(); // Promenljivo!!!
         return dbbr;}  
     
     @Override

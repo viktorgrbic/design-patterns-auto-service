@@ -13,15 +13,15 @@ public class DBOperation extends Colleague{
        
     public boolean insertRecord()
     {
-      GeneralDObject ip = kon.getDomenskiObjekat();
+      GeneralDObject ns = kon.getDomenskiObjekat();
       AtomicInteger counter = new AtomicInteger(0);
     
-      if (!bbp.getCounter(ip,counter)) return false;
-      if (!bbp.increaseCounter(ip,counter)) return false;
+      if (!bbp.getCounter(ns,counter)) return false;
+      if (!bbp.increaseCounter(ns,counter)) return false;
           
-      ((DKNalogZaServis)ip).setSifraNaloga(counter.get()); // Promenljivo!!!
+      ((DKNalogZaServis)ns).setSifraNaloga(counter.get()); // Promenljivo!!!
       
-      return bbp.insertRecord(ip);
+      return bbp.insertRecord(ns);
     }
     
     public GeneralDObject findRecord()

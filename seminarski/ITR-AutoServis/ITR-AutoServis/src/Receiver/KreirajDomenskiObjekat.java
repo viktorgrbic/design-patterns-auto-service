@@ -15,18 +15,18 @@ import java.util.concurrent.atomic.AtomicInteger;
      
     public boolean kreirajDomenskiObjekat(){
     boolean signal;
-    DKNalogZaServis ip= new DKNalogZaServis(); // Promenljivo!!!
+    DKNalogZaServis ns= new DKNalogZaServis(); // Promenljivo!!!
     AtomicInteger counter = new AtomicInteger(0);
     
     bbp.makeConnection();
-    if (!bbp.getCounter(ip,counter)) return false;
-    if (!bbp.increaseCounter(ip,counter)) return false;
+    if (!bbp.getCounter(ns,counter)) return false;
+    if (!bbp.increaseCounter(ns,counter)) return false;
           
-    ip.setSifraNaloga(counter.get()); // Promenljivo!!!
-    signal = bbp.insertRecord(ip);
+    ns.setSifraNaloga(counter.get()); // Promenljivo!!!
+    signal = bbp.insertRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
-          kon.napuniGrafickiObjekatIzDomenskogObjekta(ip);
+          kon.napuniGrafickiObjekatIzDomenskogObjekta(ns);
           kon.setPoruka("Sistem je kreirao novi nalog za servis."); // Promenljivo!!!
           kon.iteratorPostaviNaZadnji();
         }

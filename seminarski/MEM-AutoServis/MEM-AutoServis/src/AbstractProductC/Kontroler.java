@@ -18,7 +18,7 @@ import Originator.Originator;
 public abstract class Kontroler { //Caretaker
     EkranskaForma ef;
     BrokerBazePodataka bbp;
-    DKNalogZaServis ip;   
+    DKNalogZaServis ns;   
     Memento memento;
     Originator orig;
     String poruka;

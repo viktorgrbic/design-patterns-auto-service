@@ -50,24 +50,24 @@ public final class Kontroler1 extends Kontroler{ //Client
     
 // Promenljivo!!!  
 void napuniDomenskiObjekatIzGrafickogObjekta()   {
-       ip= new DKNalogZaServis();
-       ip.setSifraNaloga(getInteger(ef.getPanel().getSifraNaloga()));
-       ip.setRegistarskiBroj(ef.getPanel().getRegistarskiBroj());
-       ip.setSifraMehanicara(getInteger(ef.getPanel().getSifraMehanicara()));
-       ip.setProcenjenoTrajanje(getInteger(ef.getPanel().getProcenjenoTrajanje()));
+       ns= new DKNalogZaServis();
+       ns.setSifraNaloga(getInteger(ef.getPanel().getSifraNaloga()));
+       ns.setRegistarskiBroj(ef.getPanel().getRegistarskiBroj());
+       ns.setSifraMehanicara(getInteger(ef.getPanel().getSifraMehanicara()));
+       ns.setProcenjenoTrajanje(getInteger(ef.getPanel().getProcenjenoTrajanje()));
        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
        java.util.Date Datum = java.sql.Date.valueOf(sdf.format(ef.getPanel().getDatumPrijema())); 
-       ip.setDatumPrijema(Datum); 
+       ns.setDatumPrijema(Datum); 
     
     }
 
 // Promenljivo!!!
-void napuniGrafickiObjekatIzDomenskogObjekta(DKNalogZaServis ip){
-       ef.getPanel().setSifraNaloga(Integer.toString(ip.getSifraNaloga()));
-       ef.getPanel().setRegistarskiBroj(ip.getRegistarskiBroj());
-       ef.getPanel().setSifraMehanicara(Integer.toString(ip.getSifraMehanicara()));
-       ef.getPanel().setProcenjenoTrajanje(Integer.toString(ip.getProcenjenoTrajanje()));
-       ef.getPanel().setDatumPrijema(ip.getDatumPrijema());
+void napuniGrafickiObjekatIzDomenskogObjekta(DKNalogZaServis ns){
+       ef.getPanel().setSifraNaloga(Integer.toString(ns.getSifraNaloga()));
+       ef.getPanel().setRegistarskiBroj(ns.getRegistarskiBroj());
+       ef.getPanel().setSifraMehanicara(Integer.toString(ns.getSifraMehanicara()));
+       ef.getPanel().setProcenjenoTrajanje(Integer.toString(ns.getProcenjenoTrajanje()));
+       ef.getPanel().setDatumPrijema(ns.getDatumPrijema());
       
     }
 
@@ -113,7 +113,7 @@ void prikaziPoruku()
 boolean zapamtiDomenskiObjekat(){ 
     
     bbp.makeConnection();
-    boolean signal = bbp.insertRecord(ip);
+    boolean signal = bbp.insertRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
           poruka ="Sistem je zapamtio novi nalog za servis."; // Promenljivo!!!
@@ -124,25 +124,25 @@ boolean zapamtiDomenskiObjekat(){
         }
     prikaziPoruku();
     bbp.closeConnection();
-    lg.dodajLog("zapamtiDomenskiObjekat",ip,poruka);
+    lg.dodajLog("zapamtiDomenskiObjekat",ns,poruka);
     return signal; 
        
     }
     
 boolean kreirajDomenskiObjekat(){
     boolean signal;
-    ip= new DKNalogZaServis(); // Promenljivo!!!
+    ns= new DKNalogZaServis(); // Promenljivo!!!
     AtomicInteger counter = new AtomicInteger(0);
     
     bbp.makeConnection();
-    if (!bbp.getCounter(ip,counter)) return false;
-    if (!bbp.increaseCounter(ip,counter)) return false;
+    if (!bbp.getCounter(ns,counter)) return false;
+    if (!bbp.increaseCounter(ns,counter)) return false;
           
-    ip.setSifraNaloga(counter.get()); // Promenljivo!!!
-    signal = bbp.insertRecord(ip);
+    ns.setSifraNaloga(counter.get()); // Promenljivo!!!
+    signal = bbp.insertRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
-          napuniGrafickiObjekatIzDomenskogObjekta(ip);
+          napuniGrafickiObjekatIzDomenskogObjekta(ns);
           poruka = "Sistem je kreirao novi nalog za servis."; // Promenljivo!!!
         }
         else
@@ -152,13 +152,13 @@ boolean kreirajDomenskiObjekat(){
         }
     prikaziPoruku();
     bbp.closeConnection();
-    lg.dodajLog("kreirajDomenskiObjekat",ip,poruka);
+    lg.dodajLog("kreirajDomenskiObjekat",ns,poruka);
     return signal;
 }
 
 boolean obrisiDomenskiObjekat(){
     bbp.makeConnection();
-    boolean signal = bbp.deleteRecord(ip);
+    boolean signal = bbp.deleteRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
           poruka = "Sistem je obrisao nalog za servis."; // Promenljivo!!!
@@ -170,13 +170,13 @@ boolean obrisiDomenskiObjekat(){
         }
     prikaziPoruku();
     bbp.closeConnection();
-    lg.dodajLog("obrisiDomenskiObjekat",ip,poruka);
+    lg.dodajLog("obrisiDomenskiObjekat",ns,poruka);
     return signal;   
 }
 
 boolean promeniDomenskiObjekat(){
     bbp.makeConnection();
-    boolean signal = bbp.updateRecord(ip);
+    boolean signal = bbp.updateRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
           poruka = "Sistem je promenio nalog za servis."; // Promenljivo!!!
@@ -188,7 +188,7 @@ boolean promeniDomenskiObjekat(){
         }
     prikaziPoruku();
     bbp.closeConnection();
-    lg.dodajLog("promeniDomenskiObjekat",ip,poruka);
+    lg.dodajLog("promeniDomenskiObjekat",ns,poruka);
     return signal;   
 }
 
@@ -196,9 +196,9 @@ boolean promeniDomenskiObjekat(){
 boolean nadjiDomenskiObjekat(){
     boolean signal;
     bbp.makeConnection();
-    DKNalogZaServis ip1 = (DKNalogZaServis)bbp.findRecord(ip); // Promenljivo!!!
-    if (ip1 != null) 
-        { napuniGrafickiObjekatIzDomenskogObjekta(ip1);
+    DKNalogZaServis ns1 = (DKNalogZaServis)bbp.findRecord(ns); // Promenljivo!!!
+    if (ns1 != null) 
+        { napuniGrafickiObjekatIzDomenskogObjekta(ns1);
           poruka = "Sistem je našao nalog za servis."; // Promenljivo!!!
           signal = true;
         }
@@ -209,7 +209,7 @@ boolean nadjiDomenskiObjekat(){
         }
     prikaziPoruku();
     bbp.closeConnection();
-    lg.dodajLog("nadjiDomenskiObjekat",ip,poruka);
+    lg.dodajLog("nadjiDomenskiObjekat",ns,poruka);
     return signal;   
 }
 

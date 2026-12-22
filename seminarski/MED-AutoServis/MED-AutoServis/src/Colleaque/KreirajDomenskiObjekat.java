@@ -12,7 +12,7 @@ import Mediator.Mediator;
      
     public boolean kreirajDomenskiObjekat(){
     boolean signal;
-    bbp.makeConnection();
+    med.makeConnection();
     signal = med.insertRecord();
     if (signal==true) 
         { med.uspesnaDBOperacija1("Sistem je kreirao novi nalog za servis.",kon.getDomenskiObjekat()); // Promenljivo!!!

@@ -14,18 +14,18 @@ import java.util.concurrent.atomic.AtomicInteger;
      
     public boolean kreirajDomenskiObjekat(){
     boolean signal;
-    DKNalogZaServis ip= new DKNalogZaServis(); // Promenljivo!!!
+    DKNalogZaServis ns= new DKNalogZaServis(); // Promenljivo!!!
     AtomicInteger counter = new AtomicInteger(0);
     
     kon.getBrokerBazePodataka().makeConnection();
-    if (!kon.getBrokerBazePodataka().getCounter(ip,counter)) return false;
-    if (!kon.getBrokerBazePodataka().increaseCounter(ip,counter)) return false;
+    if (!kon.getBrokerBazePodataka().getCounter(ns,counter)) return false;
+    if (!kon.getBrokerBazePodataka().increaseCounter(ns,counter)) return false;
           
-    ip.setSifraNaloga(counter.get()); // Promenljivo!!!
-    signal = kon.getBrokerBazePodataka().insertRecord(ip);
+    ns.setSifraNaloga(counter.get()); // Promenljivo!!!
+    signal = kon.getBrokerBazePodataka().insertRecord(ns);
     if (signal==true) 
         { kon.getBrokerBazePodataka().commitTransation();
-          kon.napuniGrafickiObjekatIzDomenskogObjekta(ip);
+          kon.napuniGrafickiObjekatIzDomenskogObjekta(ns);
           kon.setPoruka("Sistem je kreirao novi nalog za servis."); // Promenljivo!!!
         }
         else

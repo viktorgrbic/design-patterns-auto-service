@@ -16,9 +16,9 @@ import DomainClasses.DKNalogZaServis;
     kon.napuniDomenskiObjekatIzGrafickogObjekta();
     boolean signal;
     kon.getBrokerBazePodataka().makeConnection();
-    DKNalogZaServis ip = (DKNalogZaServis)kon.getBrokerBazePodataka().findRecord(kon.getDomenskiObjekat()); // Promenljivo!!!
-    if (ip != null) 
-        { kon.napuniGrafickiObjekatIzDomenskogObjekta(ip);
+    DKNalogZaServis ns = (DKNalogZaServis)kon.getBrokerBazePodataka().findRecord(kon.getDomenskiObjekat()); // Promenljivo!!!
+    if (ns != null) 
+        { kon.napuniGrafickiObjekatIzDomenskogObjekta(ns);
           kon.setPoruka("Sistem je našao nalog za servis."); // Promenljivo!!!
           signal = true;
         }

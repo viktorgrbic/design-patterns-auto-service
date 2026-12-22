@@ -17,7 +17,7 @@ import DomainClasses.GeneralDObject;
 public abstract class Kontroler {
     protected EkranskaForma ef;
     protected BrokerBazePodataka bbp;
-    DKNalogZaServis ip;   // Promenljivo!!!
+    DKNalogZaServis ns;   // Promenljivo!!!
     String poruka;
     
     public void napuniGrafickiObjekatIzDomenskogObjekta(GeneralDObject gdo) {}
@@ -28,6 +28,6 @@ public abstract class Kontroler {
     public void prikaziPoruku(String s){}
     public  EkranskaForma getEkranskaForma(){return ef;}
     public BrokerBazePodataka getBrokerBazePodataka(){return bbp;}
-    public GeneralDObject getDomenskiObjekat(){return ip;}
+    public GeneralDObject getDomenskiObjekat(){return ns;}
          
 }

@@ -13,9 +13,9 @@ import Mediator.Mediator;
     public boolean nadjiDomenskiObjekat(){
     med.makeConnection();
     boolean signal;
-    GeneralDObject ip = med.findRecord(); 
-    if (ip != null) 
-        { med.uspesnaDBOperacija3("Sistem je našao nalog za servis.",ip); // Promenljivo!!!
+    GeneralDObject ns = med.findRecord(); 
+    if (ns != null) 
+        { med.uspesnaDBOperacija3("Sistem je našao nalog za servis.",ns); // Promenljivo!!!
           signal = true;
         }
         else

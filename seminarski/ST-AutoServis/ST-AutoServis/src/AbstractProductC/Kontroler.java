@@ -17,12 +17,12 @@ import DomainClasses.GeneralDObject;
 public abstract class Kontroler {
     EkranskaForma ef;
     BrokerBazePodataka bbp;
-    DKNalogZaServis ip;   // Promenljivo!!!
+    DKNalogZaServis ns;   // Promenljivo!!!
     String poruka;
-    public GeneralDObject getDKObject(){return ip;}
+    public GeneralDObject getDKObject(){return ns;}
     public abstract boolean promeniDomenskiObjekat();
     public void setPoruka(String poruka1){poruka = poruka1;}
     public abstract void prikaziPoruku(); 
-    abstract public void napuniGrafickiObjekatIzDomenskogObjekta(DKNalogZaServis ip);
+    abstract public void napuniGrafickiObjekatIzDomenskogObjekta(DKNalogZaServis ns);
     abstract public boolean nadjiDomenskiObjekat1();
 }

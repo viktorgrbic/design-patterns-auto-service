@@ -29,7 +29,7 @@ public class EkranskaForma1 extends EkranskaForma {
     private void initComponents() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("ISPITNA PRIJAVA");
+        setTitle("NALOG ZA SERVIS");
         setFocusable(false);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());

@@ -1,4 +1,4 @@
-/* Projektant3.java
+/* Projektant4.java
  * @autor  prof. dr Sinisa Vlajic,
  * Univerzitet u Beogradu
  * Fakultet organizacionih nauka 
@@ -6,7 +6,6 @@
  * Laboratorija za softversko inzenjerstvo
  * 06.11.2017
  */
-
 package AbstractFactory;
 
 import AbstractProductA.*;
@@ -14,24 +13,24 @@ import AbstractProductB.*;
 import AbstractProductC.*;
 
 // Promenljivo!!!
-public class Projektant3 implements Projektant {
+public class Projektant4 implements Projektant {
         
     @Override
     public EkranskaForma kreirajEkranskuFormu() {
         Panel pan = new Panel1(); // Promenljivo!!!
-        EkranskaForma2 ip = new EkranskaForma2(); // Promenljivo!!!
-        ip.setPanel(pan);
-        return ip;
+        EkranskaForma2 ef = new EkranskaForma2(); // Promenljivo!!!
+        ef.setPanel(pan);
+        return ef;
     }   
     
     @Override
     public BrokerBazePodataka kreirajBrokerBazePodataka () 
-      { BrokerBazePodataka dbbr = new BrokerBazePodataka1(); // Promenljivo!!!
+      { BrokerBazePodataka dbbr = new BrokerBazePodataka2(); // Promenljivo!!!
         return dbbr;}  
     
     @Override
     public Kontroler kreirajKontroler (EkranskaForma ef,BrokerBazePodataka dbbr) {
-        Kontroler kon = new Kontroler2(ef,dbbr); // Promenljivo!!!
+        Kontroler kon = new Kontroler1(ef,dbbr); // Promenljivo!!!
         return kon;
     }
         

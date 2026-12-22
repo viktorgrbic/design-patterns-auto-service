@@ -17,7 +17,7 @@ import ConcreteImplementor.DKNalogZaServis;
 public abstract class Kontroler {
     EkranskaForma ef;
     BrokerBazePodataka bbp;
-    DKNalogZaServis ip;   // Promenljivo!!!
+    DKNalogZaServis ns;   // Promenljivo!!!
     String poruka;
          
 }

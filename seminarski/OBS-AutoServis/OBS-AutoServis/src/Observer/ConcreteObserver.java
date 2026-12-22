@@ -17,11 +17,11 @@ public class ConcreteObserver implements Observer
   public ConcreteObserver(Kontroler kon1) {kon=kon1;}  
   
    @Override
-   public void Update(int brojPrijave)
-    { DKNalogZaServis tekucaip = (DKNalogZaServis) kon.getDKObject();
-      if (tekucaip!=null)
+   public void Update(int sifraNaloga)
+    { DKNalogZaServis tekuciNalog = (DKNalogZaServis) kon.getDKObject();
+      if (tekuciNalog!=null)
               {
-                 if (brojPrijave == tekucaip.getSifraNaloga())
+                 if (sifraNaloga == tekuciNalog.getSifraNaloga())
                    { kon.nadjiDomenskiObjekat();
                    }     
               }  

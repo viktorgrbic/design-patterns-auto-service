@@ -12,10 +12,10 @@ import DomainClasses.DKNalogZaServis;
  * @author prof.dr Sinisa Vlajic
  */
 public class Memento {
-    DKNalogZaServis dkip;
+    DKNalogZaServis dkns;
     
-    public Memento(DKNalogZaServis dkip){this.dkip = dkip;}
+    public Memento(DKNalogZaServis dkns){this.dkns = dkns;}
     
-    public DKNalogZaServis getState() {return dkip;}
-    public void setState(DKNalogZaServis dkip) {this.dkip = dkip;}
+    public DKNalogZaServis getState() {return dkns;}
+    public void setState(DKNalogZaServis dkns) {this.dkns = dkns;}
 }

@@ -18,7 +18,7 @@ import Iterator.Iterator;
 public abstract class Kontroler { // Client
     protected EkranskaForma ef;
     protected BrokerBazePodataka bbp;
-    DKNalogZaServis ip;   // Promenljivo!!!
+    DKNalogZaServis ns;   // Promenljivo!!!
     String poruka;
     Iterator it;
     
@@ -30,7 +30,7 @@ public abstract class Kontroler { // Client
     public void prikaziPoruku(String s){}
     public  EkranskaForma getEkranskaForma(){return ef;}
     public BrokerBazePodataka getBrokerBazePodataka(){return bbp;}
-    public GeneralDObject getDomenskiObjekat(){return ip;}
+    public GeneralDObject getDomenskiObjekat(){return ns;}
     public void iteratorPostaviNaZadnji(){it.last();}
          
 }

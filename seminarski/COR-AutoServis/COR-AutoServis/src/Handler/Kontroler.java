@@ -17,7 +17,7 @@ import DomainClasses.DKNalogZaServis;
 public abstract class Kontroler { // Handler
     protected EkranskaForma ef;
     protected BrokerBazePodataka bbp;
-    protected DKNalogZaServis ip;   // Promenljivo!!!
+    protected DKNalogZaServis ns;   // Promenljivo!!!
     protected String poruka;
     protected Kontroler kon; // successor
     protected Kontroler konOsnovni;

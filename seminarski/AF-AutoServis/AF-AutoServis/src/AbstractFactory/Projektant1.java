@@ -1,4 +1,4 @@
-/* Projektant2.java
+/* Projektant1.java
  * @autor  prof. dr Sinisa Vlajic,
  * Univerzitet u Beogradu
  * Fakultet organizacionih nauka 
@@ -14,14 +14,14 @@ import AbstractProductB.*;
 import AbstractProductC.*;
 
 // Promenljivo!!!
-public class Projektant2 implements Projektant {
+public class Projektant1 implements Projektant {
         
     @Override
     public EkranskaForma kreirajEkranskuFormu() {
-        Panel pan = new Panel2(); // Promenljivo!!!
-        EkranskaForma1 ip = new EkranskaForma1(); // Promenljivo!!!
-        ip.setPanel(pan);
-        return ip;
+        Panel pan = new Panel1(); // Promenljivo!!!
+        EkranskaForma2 ef = new EkranskaForma2(); // Promenljivo!!!
+        ef.setPanel(pan);
+        return ef;
     }   
     
     @Override

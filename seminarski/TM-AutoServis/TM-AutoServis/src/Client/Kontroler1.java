@@ -57,26 +57,26 @@ public final class Kontroler1 extends Kontroler{ // Client
 // Promenljivo!!!  
     @Override
     public void napuniDomenskiObjekatIzGrafickogObjekta()   {
-       ip= new DKNalogZaServis();
-       ip.setSifraNaloga(getInteger(ef.getPanel().getSifraNaloga()));
-       ip.setRegistarskiBroj(ef.getPanel().getRegistarskiBroj());
-       ip.setSifraMehanicara(getInteger(ef.getPanel().getSifraMehanicara()));
-       ip.setProcenjenoTrajanje(getInteger(ef.getPanel().getProcenjenoTrajanje()));
+       ns= new DKNalogZaServis();
+       ns.setSifraNaloga(getInteger(ef.getPanel().getSifraNaloga()));
+       ns.setRegistarskiBroj(ef.getPanel().getRegistarskiBroj());
+       ns.setSifraMehanicara(getInteger(ef.getPanel().getSifraMehanicara()));
+       ns.setProcenjenoTrajanje(getInteger(ef.getPanel().getProcenjenoTrajanje()));
        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
        java.util.Date Datum = java.sql.Date.valueOf(sdf.format(ef.getPanel().getDatumPrijema())); 
-       ip.setDatumPrijema(Datum); 
+       ns.setDatumPrijema(Datum); 
     
     }
 
 // Promenljivo!!!
     @Override
     public void napuniGrafickiObjekatIzDomenskogObjekta(GeneralDObject gdo){
-       DKNalogZaServis ip = (DKNalogZaServis)gdo;
-       ef.getPanel().setSifraNaloga(Integer.toString(ip.getSifraNaloga()));
-       ef.getPanel().setRegistarskiBroj(ip.getRegistarskiBroj());
-       ef.getPanel().setSifraMehanicara(Integer.toString(ip.getSifraMehanicara()));
-       ef.getPanel().setProcenjenoTrajanje(Integer.toString(ip.getProcenjenoTrajanje()));
-       ef.getPanel().setDatumPrijema(ip.getDatumPrijema());
+       DKNalogZaServis ns = (DKNalogZaServis)gdo;
+       ef.getPanel().setSifraNaloga(Integer.toString(ns.getSifraNaloga()));
+       ef.getPanel().setRegistarskiBroj(ns.getRegistarskiBroj());
+       ef.getPanel().setSifraMehanicara(Integer.toString(ns.getSifraMehanicara()));
+       ef.getPanel().setProcenjenoTrajanje(Integer.toString(ns.getProcenjenoTrajanje()));
+       ef.getPanel().setDatumPrijema(ns.getDatumPrijema());
       
     }
 
@@ -84,7 +84,7 @@ public final class Kontroler1 extends Kontroler{ // Client
 // Promenljivo!!!
     @Override
     public void isprazniGrafickiObjekat(){
- ip= new DKNalogZaServis();
+ ns= new DKNalogZaServis();
  ef.getPanel().setSifraNaloga("");
  ef.getPanel().setRegistarskiBroj("");
  ef.getPanel().setSifraMehanicara("0");

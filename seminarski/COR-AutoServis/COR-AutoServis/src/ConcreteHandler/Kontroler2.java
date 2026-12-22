@@ -53,24 +53,24 @@ public Kontroler2(EkranskaForma ef1,BrokerBazePodataka bbp1){super(null,null);ef
 // Promenljivo!!!    
 @Override
 public void napuniDomenskiObjekatIzGrafickogObjekta()   {
-       ip= new DKNalogZaServis();
-       ip.setSifraNaloga(getInteger(ef.getPanel().getSifraNaloga()));
-       ip.setRegistarskiBroj(ef.getPanel().getRegistarskiBroj());
-       ip.setSifraMehanicara(getInteger(ef.getPanel().getSifraMehanicara()));
-       ip.setProcenjenoTrajanje(getInteger(ef.getPanel().getProcenjenoTrajanje()));
+       ns= new DKNalogZaServis();
+       ns.setSifraNaloga(getInteger(ef.getPanel().getSifraNaloga()));
+       ns.setRegistarskiBroj(ef.getPanel().getRegistarskiBroj());
+       ns.setSifraMehanicara(getInteger(ef.getPanel().getSifraMehanicara()));
+       ns.setProcenjenoTrajanje(getInteger(ef.getPanel().getProcenjenoTrajanje()));
        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
        java.util.Date Datum = java.sql.Date.valueOf(sdf.format(ef.getPanel().getDatumPrijema())); 
-       ip.setDatumPrijema(Datum); 
+       ns.setDatumPrijema(Datum); 
     
     }
 
 // Promenljivo!!!
-public void napuniGrafickiObjekatIzDomenskogObjekta(DKNalogZaServis ip){
-       ef.getPanel().setSifraNaloga(Integer.toString(ip.getSifraNaloga()));
-       ef.getPanel().setRegistarskiBroj(ip.getRegistarskiBroj());
-       ef.getPanel().setSifraMehanicara(Integer.toString(ip.getSifraMehanicara()));
-       ef.getPanel().setProcenjenoTrajanje(Integer.toString(ip.getProcenjenoTrajanje()));
-       ef.getPanel().setDatumPrijema(ip.getDatumPrijema());
+public void napuniGrafickiObjekatIzDomenskogObjekta(DKNalogZaServis ns){
+       ef.getPanel().setSifraNaloga(Integer.toString(ns.getSifraNaloga()));
+       ef.getPanel().setRegistarskiBroj(ns.getRegistarskiBroj());
+       ef.getPanel().setSifraMehanicara(Integer.toString(ns.getSifraMehanicara()));
+       ef.getPanel().setProcenjenoTrajanje(Integer.toString(ns.getProcenjenoTrajanje()));
+       ef.getPanel().setDatumPrijema(ns.getDatumPrijema());
       
     }
 
@@ -149,7 +149,7 @@ public int getInteger(String s) {
 public boolean zapamtiDomenskiObjekat(){ 
     
     bbp.makeConnection();
-    boolean signal = bbp.insertRecord(ip);
+    boolean signal = bbp.insertRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
           poruka ="Sistem je zapamtio novi nalog za servis."; // Promenljivo!!!
@@ -167,18 +167,18 @@ public boolean zapamtiDomenskiObjekat(){
 @Override
 public boolean kreirajDomenskiObjekat(){
     boolean signal;
-    ip= new DKNalogZaServis(); // Promenljivo!!!
+    ns= new DKNalogZaServis(); // Promenljivo!!!
     AtomicInteger counter = new AtomicInteger(0);
     
     bbp.makeConnection();
-    if (!bbp.getCounter(ip,counter)) return false;
-    if (!bbp.increaseCounter(ip,counter)) return false;
+    if (!bbp.getCounter(ns,counter)) return false;
+    if (!bbp.increaseCounter(ns,counter)) return false;
           
-    ip.setSifraNaloga(counter.get()); // Promenljivo!!!
-    signal = bbp.insertRecord(ip);
+    ns.setSifraNaloga(counter.get()); // Promenljivo!!!
+    signal = bbp.insertRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
-          napuniGrafickiObjekatIzDomenskogObjekta(ip);
+          napuniGrafickiObjekatIzDomenskogObjekta(ns);
           poruka = "Sistem je kreirao novi nalog za servis."; // Promenljivo!!!
         }
         else
@@ -194,7 +194,7 @@ public boolean kreirajDomenskiObjekat(){
 @Override
 public boolean obrisiDomenskiObjekat(){
     bbp.makeConnection();
-    boolean signal = bbp.deleteRecord(ip);
+    boolean signal = bbp.deleteRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
           poruka = "Sistem je obrisao nalog za servis."; // Promenljivo!!!
@@ -212,7 +212,7 @@ public boolean obrisiDomenskiObjekat(){
 @Override
 public boolean promeniDomenskiObjekat(){
     bbp.makeConnection();
-    boolean signal = bbp.updateRecord(ip);
+    boolean signal = bbp.updateRecord(ns);
     if (signal==true) 
         { bbp.commitTransation();
           poruka = "Sistem je promenio nalog za servis."; // Promenljivo!!!
@@ -232,9 +232,9 @@ public boolean promeniDomenskiObjekat(){
 public boolean nadjiDomenskiObjekat(){
     boolean signal;
     bbp.makeConnection();
-    ip = (DKNalogZaServis)bbp.findRecord(ip); // Promenljivo!!!
-    if (ip != null) 
-        { napuniGrafickiObjekatIzDomenskogObjekta(ip);
+    ns = (DKNalogZaServis)bbp.findRecord(ns); // Promenljivo!!!
+    if (ns != null) 
+        { napuniGrafickiObjekatIzDomenskogObjekta(ns);
           poruka = "Sistem je našao nalog za servis.";  // Promenljivo!!!
           signal = true;
         }

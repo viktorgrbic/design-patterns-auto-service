@@ -56,7 +56,7 @@ public class LogFactory  { // FlyweightFactory
       
    try {
      
-     f = new BufferedWriter(new FileWriter("LogIspitnaPrijava.txt", true));
+     f = new BufferedWriter(new FileWriter("LogNalogZaServis.txt", true));
      f.write("Datum:" + new Date() + " Naziv operacije:" + lg1.vratiNazivOperacije() + "\n");
      f.write("Domenski objekat:" + lg2.vratiDomenskiObjekat() + " Poruka:" + lg1.vratiPoruku() + "\n");
      f.flush();

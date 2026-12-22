@@ -21,9 +21,9 @@ public class Projektant1 implements Projektant {
     @Override
     public EkranskaForma kreirajEkranskuFormu() {
         Panel pan = new Panel1(); // Promenljivo!!!
-        EkranskaForma2 ip = new EkranskaForma2(); // Promenljivo!!!
-        ip.setPanel(pan);
-        return ip;
+        EkranskaForma2 ef = new EkranskaForma2(); // Promenljivo!!!
+        ef.setPanel(pan);
+        return ef;
     }   
     
     @Override
