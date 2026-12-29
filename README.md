@@ -8,7 +8,7 @@ Each GoF design pattern is applied in a separate NetBeans project on the same do
 
 | Category | Pattern | Project |
 |---|---|---|
-| Creational | Abstract Factory | `seminarski/AF- Auto Servis/AF-AutoServis` |
+| Creational | Abstract Factory | `seminarski/AF-AutoServis/AF-AutoServis` |
 | Creational | Builder | `seminarski/BU-AutoServis` |
 | Creational | Factory Method | `seminarski/FM-AutoServis/FM-AutoServis` |
 | Creational | Prototype | `seminarski/PR-AutoServis` |
